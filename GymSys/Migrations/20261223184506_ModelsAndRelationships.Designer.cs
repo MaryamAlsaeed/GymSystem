@@ -13,8 +13,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace GymSys.Migrations
 {
     [DbContext(typeof(GymDbContext))]
-    [Migration("20261223182551_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20261223184506_ModelsAndRelationships")]
+    partial class ModelsAndRelationships
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

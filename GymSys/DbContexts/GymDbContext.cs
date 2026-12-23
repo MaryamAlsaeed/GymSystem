@@ -21,7 +21,7 @@ namespace GymSys.DbContexts
         #region DbSet
 
         public DbSet<Trainer> Trainers { get; set; }
-        public DbSet<Session> Sessions { get; set; } 
+        public DbSet<Session> Sessions { get; set; }
         public DbSet<Member> Members { get; set; }
         public DbSet<MemberShip> MemberShips { get; set; }
         public DbSet<Plan> Plans { get; set; }

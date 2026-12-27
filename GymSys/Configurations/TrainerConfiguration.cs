@@ -8,7 +8,11 @@ namespace GymSys.Configurations
     {
         public void Configure(EntityTypeBuilder<Trainer> builder)
         {
-            builder.ComplexProperty(x => x.Address);
+            builder.Property(x => x.CreatedAt)
+               .HasDefaultValueSql("GETDATE()");
+
+            builder.Property(x => x.HireDate)
+              .HasDefaultValueSql("GETDATE()");
         }
     }
 }

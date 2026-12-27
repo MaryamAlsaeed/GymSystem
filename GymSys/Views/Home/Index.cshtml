@@ -1,8 +1,60 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IEnumerable<Plan>
+
+@{
+    string pageTitle = "GymSys";
+    int pageNumber = 10;
+    List<int> numbers = [1, 2, 3, 4, 5];
+    int age = 20;
+}
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+
+<html>
+<head>
+    <title>GymSys</title>
+</head>
+
+<body>
+    <h1>Welcome to our page</h1>
+    <h1>Page:@pageNumber</h1>
+    <h1>Page:@(pageNumber + 1)</h1>
+    @if (age > 10)
+    {
+        <h1>Adult</h1>
+    }
+    else
+    {
+        <h1>Child</h1>
+    }
+    <h1>@pageTitle</h1>
+    <h1>@age</h1>
+
+    <ul>
+        @foreach (var plan in Model)
+        {
+            <li>
+                @plan.Id -- @plan.Name
+            </li>
+        }
+    </ul>
+
+    <a href="/Home/Index">Home</a>
+    <a asp-controller="Home" asp-action="Index">Home</a>
+
+    Products/Details/5
+    <a></a>
+
+    <environment include="Development">
+        <p>Run this code in Development</p>
+    </environment>
+
+    <environment exclude="Development">
+        <p>Run this code in Development</p>
+    </environment>
+
+    <!-- HTML COMMENT-->
+    @*Razor comment*@
+
+</body>
+
+</html>

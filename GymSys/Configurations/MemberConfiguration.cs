@@ -4,16 +4,16 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace GymSys.Configurations
 {
-    public class MemberConfiguration : IEntityTypeConfiguration<Member>, GymUserConfiguration
+    public class MemberConfiguration : GymUserConfiguration<Member>, IEntityTypeConfiguration<Member>
     {
-        public void Configure(EntityTypeBuilder<Member> builder)
+        public override void Configure(EntityTypeBuilder<Member> builder)
         {
             base.Configure(builder);
 
             builder.Property(x => x.CreatedAt)
                 .HasColumnName("JoinDate")
-                .HasColumnType(DateTime.Now)
-                .HasDefaultValueSql("GETDATE()")
+                .HasColumnType("datetime2")
+                .HasDefaultValueSql("GETDATE()");
         }
     }
 }
